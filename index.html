@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glonzo Thriller</title>
+<meta name="description" content="A data center has turned into a giant robot. Fight it with a laser sword, call in Bender and Timnet, and finish it with a synchronized dance.">
+<meta property="og:title" content="Glonzo Thriller">
+<meta property="og:description" content="Fight a data center that turned into a giant robot, then beat it with a synchronized dance.">
+<meta property="og:image" content="https://jsherman999.github.io/glonzo_thriller/docs/cover.jpg">
+<meta name="theme-color" content="#1b1033">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas id="c" aria-label="Glonzo Thriller game view"></canvas>
+<div id="hurt"></div>
+
+<div id="hud" hidden>
+  <div id="boss">
+    <span class="nm">Glonzo</span>
+    <div id="rack" role="progressbar" aria-label="Glonzo power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+    <div id="stag" title="Fill this to knock Glonzo down"><i></i></div>
+  </div>
+  <div id="me"><span>You</span><div id="hp"><i></i></div></div>
+  <div id="crew">
+    <button id="callBender" class="call bender" disabled><b>Bender</b><span></span></button>
+    <button id="thriller" disabled><b>Thriller Attack</b></button>
+    <button id="callTimnet" class="call timnet" disabled><b>Timnet</b><span></span></button>
+  </div>
+  <div id="groove"><p class="keys"><kbd>J</kbd> sword <kbd>K</kbd> punch</p><div id="beat"></div><p id="grooveText">Hit on the beat</p></div>
+  <div id="catch"><span>Punch to catch it</span></div>
+  <div id="nums" aria-hidden="true"></div>
+</div>
+<div id="corner"><button id="mute" aria-pressed="false">Sound on</button><button id="pauseBtn">Pause</button></div>
+
+<div id="tip" role="status"></div>
+<div id="splash" aria-live="polite"><strong id="splashA"></strong><span id="splashB"></span></div>
+
+<section id="title">
+  <h1><span>Glonzo</span><span>Thriller</span></h1>
+  <p>The data center woke up angry. You have a laser sword, two fists, and two friends who will come when you call.</p>
+  <button id="play" class="go">Fight Glonzo</button>
+  <ul class="how">
+    <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li><li><kbd>J</kbd> sword</li><li><kbd>K</kbd> punch</li><li><kbd>Space</kbd> jump, twice to leap</li><li><kbd>L</kbd> dodge</li><li><kbd>E</kbd> lift and throw</li><li><kbd>1</kbd><kbd>2</kbd> call friends</li><li><kbd>T</kbd> Thriller Attack</li>
+  </ul>
+</section>
+
+<section id="pause" class="sheet" hidden>
+  <h2>Paused</h2>
+  <ul class="how">
+    <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li><li><kbd>J</kbd> or left click: sword</li><li><kbd>K</kbd> or right click: punch</li><li><kbd>Space</kbd> jump, twice to leap</li><li><kbd>L</kbd> or <kbd>Shift</kbd> dodge</li><li><kbd>E</kbd> lift and throw</li><li><kbd>1</kbd> Bender, <kbd>2</kbd> Timnet</li><li><kbd>T</kbd> Thriller Attack</li><li><kbd>M</kbd> sound</li>
+  </ul>
+  <p>Punch as Glonzo's fist comes down and you can catch it.</p>
+  <div class="row"><button id="resume" class="go">Keep fighting</button><button id="restart" class="quiet">Start over</button></div>
+</section>
+
+<section id="over" class="sheet" hidden>
+  <h2 id="overHead"></h2>
+  <p id="overBody"></p>
+  <button id="again" class="go">Fight again</button>
+</section>
+
+<section id="nogl" class="sheet" hidden><h2>This browser can't draw Glonzo</h2><p>The game needs WebGL 2. Turn on hardware acceleration in your browser settings, or open this page in a current version of Chrome, Edge, Firefox or Safari.</p></section>
+
+<div id="touch" aria-hidden="true">
+  <div id="pad"><i></i></div>
+  <div id="btns"><button data-act="throw" tabindex="-1">Throw</button><button data-act="dodge" tabindex="-1">Dodge</button><button data-act="jump" tabindex="-1">Jump</button><button data-act="punch" tabindex="-1">Punch</button><button data-act="sword" tabindex="-1">Sword</button></div>
+</div>
+<noscript><section class="sheet"><h2>Glonzo needs JavaScript</h2><p>Turn it on to play.</p></section></noscript>
+</body>
+</html>

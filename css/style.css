@@ -1,0 +1,104 @@
+@font-face { font-family: Shrikhand; src: url(../fonts/shrikhand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url(../fonts/barlow-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url(../fonts/barlow-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --ink: #150c2a; --bruise: #2b1b4d; --haze: #b9aee0; --moon: #ffe9a8; --bone: #f7f0ff;
+  --glonzo: #ff4a34; --you: #63f5c8; --bender: #ffa92e; --timnet: #ff62c0;
+  --safe: max(18px, env(safe-area-inset-left));
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--bone); font: 500 18px/1.4 "Barlow Semi Condensed", "Arial Narrow", sans-serif; user-select: none; -webkit-user-select: none; touch-action: none; }
+[hidden] { display: none !important; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--moon); outline-offset: 4px; }
+kbd { font: 700 .82em/1 "Barlow Semi Condensed", sans-serif; display: inline-block; min-width: 1.75em; padding: .38em .45em; margin-right: .22em; text-align: center; color: var(--ink); background: var(--haze); border-radius: 4px; box-shadow: 0 2px 0 #6d5fa0; }
+
+/* Title: lettering like a badly registered drive-in poster */
+#title { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 var(--safe) max(26px, 4vh) max(24px, 4.5vw); background: linear-gradient(75deg, rgba(21, 12, 42, .82), rgba(21, 12, 42, .3) 42%, transparent 62%); pointer-events: none; }
+#title > * { pointer-events: auto; }
+h1 { margin: 0 0 .16em; font: 400 clamp(64px, min(13.5vw, 24vh), 210px)/.78 Shrikhand, Georgia, serif; color: var(--moon); transform: rotate(-5deg); transform-origin: 0 100%; text-shadow: .035em .035em 0 var(--glonzo), .07em .07em 0 #6b1f63, .1em .1em 0 var(--ink); }
+h1 span { display: block; } h1 span + span { padding-left: .62em; }
+#title p { max-width: 30em; margin: 0 0 18px; font-size: clamp(17px, 1.5vw, 21px); text-shadow: 0 1px 8px var(--ink); }
+.go { font: 400 27px/1 Shrikhand, Georgia, serif; color: var(--ink); background: var(--moon); padding: .55em .95em .6em; border-radius: 999px; box-shadow: 0 5px 0 var(--glonzo); transition: transform .12s, box-shadow .12s; }
+.go:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--glonzo); } .go:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--glonzo); }
+.quiet { font-weight: 700; padding: .6em .9em; color: var(--haze); } .quiet:hover { color: var(--bone); }
+.how { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px 22px; max-width: 760px; font-size: 16px; }
+.touch #title .how, .touch #pause .how { display: none; }
+
+.sheet { position: fixed; left: max(24px, 4.5vw); bottom: max(28px, 6vh); width: min(500px, calc(100vw - 48px)); padding: 30px 34px 34px; background: rgba(27, 16, 51, .9); border-radius: 26px 26px 26px 4px; }
+.sheet h2 { margin: 0 0 10px; font: 400 clamp(36px, 5vw, 52px)/1 Shrikhand, Georgia, serif; color: var(--moon); }
+.sheet p { margin: 0 0 22px; } .sheet .how { margin: 0 0 18px; } .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+/* Boss power: a row of server blades that go dark one by one */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#boss { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; width: min(620px, 62vw); transform: translateX(-50%); }
+#boss .nm { display: block; font: 400 27px/1 Shrikhand, Georgia, serif; color: var(--bone); margin: 0 0 5px 2px; text-shadow: 0 2px 0 var(--ink); }
+#rack { display: flex; gap: 2px; height: 20px; padding: 3px; background: rgba(21, 12, 42, .85); border-radius: 4px; }
+#rack i { flex: 1; background: linear-gradient(var(--glonzo) 0 62%, #8f1d22 62%); border-radius: 1px; transition: background .4s, transform .25s; }
+#rack i.off { background: #3a2d5c; transform: scaleY(.45); }
+#stag { height: 5px; margin-top: 3px; background: rgba(21, 12, 42, .85); border-radius: 3px; overflow: hidden; } #stag i { display: block; height: 100%; background: var(--haze); transform-origin: 0 0; transform: scaleX(0); } #stag.full i { background: var(--moon); }
+
+#me { position: absolute; left: var(--safe); bottom: max(22px, env(safe-area-inset-bottom)); width: min(270px, 26vw); font-weight: 700; text-shadow: 0 1px 4px var(--ink); }
+#hp { height: 16px; margin-top: 3px; padding: 3px; background: rgba(21, 12, 42, .85); border-radius: 9px; } #hp i { display: block; height: 100%; border-radius: 6px; background: var(--you); transform-origin: 0 0; transition: transform .2s; } #hp.low i { background: var(--glonzo); }
+
+#crew { position: absolute; right: var(--safe); bottom: max(18px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto; justify-items: end; gap: 10px; }
+#crew #thriller { grid-column: 1 / -1; grid-row: 1; }
+.touch #crew { right: auto; left: 50%; transform: translateX(-50%); justify-items: center; }
+body:has(#pause:not([hidden])) :is(#me, #crew, #tip) { visibility: hidden; }
+.call { pointer-events: auto; position: relative; width: 122px; padding: 9px 14px 11px; text-align: left; line-height: 1.12; background: rgba(21, 12, 42, .85); border-radius: 12px; overflow: hidden; color: var(--haze); cursor: default; }
+.bender { --c: var(--bender); } .timnet { --c: var(--timnet); }
+.call::after { content: ""; position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: var(--c); transform: scaleX(var(--k, 0)); transform-origin: 0 0; }
+.call b { display: block; font-size: 21px; } .call span { font-size: 15px; }
+.call.ready { background: var(--c); color: var(--ink); cursor: pointer; animation: nudge .5s; } .call.here { color: var(--c); }
+@keyframes nudge { 40% { transform: translateY(-9px); } }
+
+/* The Thriller Attack button is the moon coming up */
+#thriller { pointer-events: auto; width: 0; height: 0; opacity: 0; border-radius: 50%; overflow: hidden; transform: translateY(90px); color: var(--ink); font: 400 27px/.95 Shrikhand, Georgia, serif; background: radial-gradient(circle at 30% 28%, rgba(196, 160, 92, .55) 0 11%, transparent 12%), radial-gradient(circle at 72% 66%, rgba(196, 160, 92, .5) 0 15%, transparent 16%), radial-gradient(circle at 66% 20%, rgba(196, 160, 92, .4) 0 6%, transparent 7%), var(--moon); transition: transform .7s cubic-bezier(.2, 1.5, .4, 1), opacity .25s, width .4s, height .4s; }
+#thriller b { font-weight: 400; display: block; width: 158px; transform: rotate(-6deg); }
+#thriller.on { width: 158px; height: 158px; opacity: 1; transform: none; box-shadow: 0 0 0 7px rgba(255, 233, 168, .22), 0 0 60px 14px rgba(255, 220, 140, .5); animation: moon 1.017s ease-in-out .7s infinite; }
+#thriller.on:hover { filter: brightness(1.08); } @keyframes moon { 0%, 100% { scale: 1; } 12% { scale: 1.07; } }
+
+#hud.dance #crew, #hud.dance #me { display: none; }
+#hud.dance #boss { left: var(--safe); transform: none; width: min(330px, 30vw); } #hud.dance #rack { height: 14px; } #hud.dance #stag { visibility: hidden; }
+#groove { display: none; position: absolute; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom)); grid-template-columns: 1fr 54px 1fr; gap: 24px; align-items: center; text-shadow: 0 1px 6px var(--ink); font-size: 20px; opacity: 0; transition: opacity .4s; } #hud.dance #groove { display: grid; } #groove.live { opacity: 1; }
+#groove p { margin: 0; font-weight: 700; } #groove .keys { text-align: right; } .touch #groove .keys { visibility: hidden; }
+#beat { position: relative; width: 54px; height: 54px; border-radius: 50%; background: var(--moon); } #beat::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--moon); transform: scale(calc(1 + var(--b, 0) * .9)); opacity: calc(1 - var(--b, 0) * .75); }
+#beat.hit { animation: thump .3s; } @keyframes thump { 0% { transform: scale(1.22); } } #groove.good #grooveText { color: var(--you); }
+
+#catch { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); font: 400 26px/1 Shrikhand, Georgia, serif; opacity: 0; color: var(--bone); text-shadow: 0 2px 0 var(--ink), 0 0 14px var(--ink); } #catch.on { opacity: .65; } #catch.now { opacity: 1; color: var(--you); scale: 1.3; }
+#nums b { position: absolute; opacity: 0; font: 400 25px/1 Shrikhand, Georgia, serif; text-shadow: 0 2px 0 var(--ink), 0 0 5px var(--ink); } #nums .go { all: unset; position: absolute; font: 400 25px/1 Shrikhand, Georgia, serif; text-shadow: 0 2px 0 var(--ink), 0 0 5px var(--ink); animation: pop .75s forwards; } #nums .big { font-size: 42px; }
+@keyframes pop { 0% { transform: translate(-50%, -20%) scale(.4); } 14% { transform: translate(-50%, -60%) scale(1.18); } 26% { transform: translate(-50%, -60%) scale(1); } 65% { opacity: 1; } 100% { transform: translate(-50%, -190%); opacity: 0; } }
+
+#corner { position: fixed; right: var(--safe); top: max(12px, env(safe-area-inset-top)); display: flex; gap: 6px; font-size: 16px; font-weight: 700; } #corner button { padding: 6px 11px; border-radius: 8px; background: rgba(21, 12, 42, .6); color: var(--haze); } #corner button:hover { color: var(--bone); }
+body:has(#hud[hidden]) #pauseBtn { display: none; }
+#tip { position: fixed; left: 50%; top: 104px; transform: translate(-50%, -8px); max-width: min(560px, 88vw); padding: 8px 17px 9px; text-align: center; background: rgba(21, 12, 42, .82); border-radius: 10px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; } #tip.on { opacity: 1; transform: translate(-50%, 0); }
+#splash { position: fixed; left: max(24px, 5vw); bottom: 21vh; transform: rotate(-5deg); transform-origin: 0 100%; opacity: 0; pointer-events: none; } #splash.on { animation: slam var(--d, 1.6s) both; }
+#splash strong { display: block; font: 400 clamp(56px, 11vw, 160px)/.85 Shrikhand, Georgia, serif; color: var(--c); text-shadow: .035em .035em 0 var(--ink), .06em .06em 0 rgba(21, 12, 42, .5); } #splash span { display: block; margin-top: 10px; font-size: clamp(19px, 2.2vw, 30px); font-weight: 700; text-shadow: 0 2px 6px var(--ink); }
+@keyframes slam { 0% { opacity: 0; translate: -60px 0; } 9% { opacity: 1; translate: 0 0; } 84% { opacity: 1; translate: 14px 0; } 100% { opacity: 0; translate: 40px 0; } }
+#hurt { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(255, 50, 40, .55)); } #hurt.on { animation: ouch .5s; } @keyframes ouch { 0% { opacity: 1; } }
+
+#touch { display: none; } .touch:has(#hud:not([hidden])) #touch { display: block; }
+#pad { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: 74px; width: 128px; height: 128px; border-radius: 50%; background: rgba(185, 174, 224, .2); touch-action: none; } #pad i { position: absolute; inset: 36px; border-radius: 50%; background: var(--haze); opacity: .75; }
+#btns { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: 74px; display: grid; grid-template-columns: repeat(3, 66px); gap: 9px; direction: rtl; } #btns button { height: 66px; border-radius: 50%; background: rgba(21, 12, 42, .74); font-weight: 700; font-size: 16px; } #btns [data-act=sword] { background: var(--you); color: var(--ink); order: -2; } #btns [data-act=punch] { background: var(--moon); color: var(--ink); order: -1; }
+.touch #me { width: 128px; bottom: 16px; } .touch .call { width: 94px; padding: 7px 10px 9px; } .touch .call b { font-size: 17px; }
+
+.touch:has(#hud.dance) :is(#pad, [data-act=throw], [data-act=jump], [data-act=dodge]) { display: none; }
+
+@media (max-width: 720px) {
+  #boss { width: auto; left: 14px; right: 14px; transform: none; top: 54px; } #tip { top: 156px; }
+  #me { top: 116px; bottom: auto; left: 14px; width: 46vw; } .touch #me { bottom: auto; width: 46vw; } #hud.dance #boss { left: 14px; width: 42vw; }
+  #thriller.on { width: 132px; height: 132px; font-size: 23px; } #thriller b { width: 132px; }
+  .touch #crew #thriller { position: absolute; left: 50%; bottom: 236px; margin-left: -66px; }
+  #title { background: linear-gradient(0deg, rgba(21, 12, 42, .92), rgba(21, 12, 42, .35) 60%, transparent); }
+  .touch #pad, .touch #btns { bottom: 92px; } .touch #btns { grid-template-columns: repeat(3, 58px); } .touch #btns button { height: 58px; font-size: 14px; } .touch .call { width: 104px; }
+  .how { font-size: 15px; gap: 7px 14px; }
+}
+@media (max-height: 480px) {
+  #title h1 { font-size: 66px; }
+  #title p { margin-bottom: 10px; } #title .how { display: none; } #tip { top: 62px; } #boss .nm { display: none; } #boss { width: 48vw; }
+  .touch #crew { left: 172px; transform: none; justify-items: start; } #thriller.on { width: 112px; height: 112px; font-size: 20px; } #thriller b { width: 112px; } .touch #pad, .touch #btns { bottom: 66px; }
+  .sheet { bottom: 14px; padding: 18px 24px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { #thriller.on, .call.ready, #beat.hit { animation: none; } #splash.on { animation-timing-function: linear; } }
